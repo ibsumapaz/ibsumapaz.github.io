@@ -845,6 +845,7 @@
       {
         "label": "1",
         "lines": [
+          "Bueno es alabarte, oh Jehová.",
           "Bueno es alabarte, oh Jehová,",
           "Y cantar salmos a tu nombre,",
           "oh Altísimo;",
@@ -6661,46 +6662,6 @@
           "Con himnos solemnes de grato loor;",
           "Por siglos eternos adórete el hombre."
         ]
-      },
-      {
-        "label": "1",
-        "lines": [
-          "All the faithful come to Belen march:",
-          "triumphant joy, filled with love and",
-          "King of heaven we will see him humble:"
-        ]
-      },
-      {
-        "label": "2",
-        "lines": [
-          "Which is the eternal Son of the eternal Father,",
-          "and true God who created the world,",
-          "breastborn of a virginal mother"
-        ]
-      },
-      {
-        "label": "3",
-        "lines": [
-          "In poor manger lies reclined,",
-          "the man offering eternal salvation, the saint",
-          "Messiah, the incarnate Word:"
-        ]
-      },
-      {
-        "label": "4",
-        "lines": [
-          "Sing joyful, Celica creatures",
-          "heaven resound with your song:",
-          "In God kindly give glory in the highest!"
-        ]
-      },
-      {
-        "label": "5",
-        "lines": [
-          "Jesus, we celebrate Your holy name",
-          "With solemn hymns of praise gratifying;",
-          "For centuries man eternal adorte"
-        ]
       }
     ],
     "choruses": [
@@ -6710,10 +6671,6 @@
           "Venid, adoremos a Cristo el Señor."
         ]
       }
-    ],
-    "notes": [
-      "Traducción:",
-      "Refrain: Come, let us worship, come and worship. Come, let us worship Christ the Lord!"
     ],
     "key": "Sol",
     "mood": "Con vigor",
@@ -18464,7 +18421,7 @@
         "label": "2",
         "lines": [
           "Yo soy muy débil, pero en ti soy fuerte;",
-          "Nunca en la lucha desmayar podrá;",
+          "Nunca en la lucha desmayar podré;",
           "Si tu estás conmigo, ni a la misma muerte",
           "Temeré, temeré."
         ]
