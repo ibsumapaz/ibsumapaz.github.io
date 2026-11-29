@@ -1,4 +1,4 @@
-const CACHE_NAME = 'himnario-cache-v1';
+const CACHE_NAME = 'himnario-cache-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -35,8 +35,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Skip caching external mp3 audio files in the service worker cache (browser audio handles streaming)
-  if (url.pathname.endsWith('.mp3')) {
+  // Skip cross-origin requests and mp3 audio files (browser handles streaming)
+  if (url.origin !== self.location.origin || url.pathname.endsWith('.mp3')) {
     return;
   }
 
@@ -67,6 +67,7 @@ self.addEventListener('fetch', (event) => {
         if (event.request.mode === 'navigate') {
           return caches.match('./index.html');
         }
+        return new Response('', { status: 504, statusText: 'Offline' });
       });
     })
   );
