@@ -4162,7 +4162,7 @@ ${e}${t}
             </div>
           </div>
           <input type="range" class="pres-audio-seek" id="pres-audio-seek" min="0" max="${Math.floor(e.duration)||100}" value="${Math.floor(e.currentTime)||0}">
-          ${this.hymn.mp3Urls&&this.hymn.mp3Urls.length>0?(()=>{const r=e.currentHymn&&e.currentHymn.number===this.hymn.number&&e.pitchSemitones||0,i=e.currentHymn&&e.currentHymn.number===this.hymn.number&&e.currentUrl?e.currentUrl:this.hymn.mp3Urls[0],s=W0(this.hymn,k0(i),r);return`
+          ${(window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"||window.location.hostname.startsWith("192.168.")||window.location.hostname.endsWith(".local"))&&this.hymn.mp3Urls&&this.hymn.mp3Urls.length>0?(()=>{const r=e.currentHymn&&e.currentHymn.number===this.hymn.number&&e.pitchSemitones||0,i=e.currentHymn&&e.currentHymn.number===this.hymn.number&&e.currentUrl?e.currentUrl:this.hymn.mp3Urls[0],s=W0(this.hymn,k0(i),r);return`
               <div class="pres-pitch-controls" title="Subir o bajar semitonos en vivo">
                 <button class="pres-hud-btn pres-pitch-btn" id="pres-pitch-down" title="Bajar 1 semitono">−1</button>
                 <span class="pres-pitch-badge ${r!==0?"shifted":""}" id="pres-pitch-badge" title="Clic para restablecer tono">${s.formatted}</span>
@@ -4671,7 +4671,7 @@ ${e}${t}
                 </div>
               `:""}
 
-              ${(()=>{const y=e.mp3Urls&&e.mp3Urls[this.currentDetailVariantIndex]||e.mp3Urls&&e.mp3Urls[0],w=F?s.pitchSemitones||0:this.pendingPitchByHymn.get(e.number)||0,I=W0(e,k0(y),w);return`
+              ${o?(()=>{const y=e.mp3Urls&&e.mp3Urls[this.currentDetailVariantIndex]||e.mp3Urls&&e.mp3Urls[0],w=F?s.pitchSemitones||0:this.pendingPitchByHymn.get(e.number)||0,I=W0(e,k0(y),w);return`
                   <div class="detail-pitch-row">
                     <span class="tone-label">Transportar:</span>
                     <div class="pitch-stepper">
@@ -4681,7 +4681,7 @@ ${e}${t}
                       <button class="pitch-reset-btn" id="btn-detail-pitch-reset" title="Restablecer tono original" style="display: ${w!==0?"inline-flex":"none"};">↺</button>
                     </div>
                   </div>
-                `})()}
+                `})():""}
             </div>
           `:""}
 
@@ -4766,13 +4766,19 @@ ${e}${t}
           </div>
 
           <div class="player-right-tools">
-            <div class="player-pitch-controls" title="Subir o bajar semitonos en tiempo real">
-              <button class="player-pitch-btn" id="btn-player-pitch-down" title="Bajar 1 semitono">−1</button>
-              <span class="player-tone-badge-btn ${(e.pitchSemitones||0)!==0?"shifted":""}" id="player-tone-badge" title="Clic para restablecer tono original">
+            ${window.location.hostname==="localhost"||window.location.hostname==="127.0.0.1"||window.location.hostname.startsWith("192.168.")||window.location.hostname.endsWith(".local")?`
+              <div class="player-pitch-controls" title="Subir o bajar semitonos en tiempo real">
+                <button class="player-pitch-btn" id="btn-player-pitch-down" title="Bajar 1 semitono">−1</button>
+                <span class="player-tone-badge-btn ${(e.pitchSemitones||0)!==0?"shifted":""}" id="player-tone-badge" title="Clic para restablecer tono original">
+                  ${k.music} <span id="player-tone-label-text">${F.formatted}</span>
+                </span>
+                <button class="player-pitch-btn" id="btn-player-pitch-up" title="Subir 1 semitono">+1</button>
+              </div>
+            `:`
+              <span class="player-tone-badge-btn" id="player-tone-badge" title="Tono en reproducción">
                 ${k.music} <span id="player-tone-label-text">${F.formatted}</span>
               </span>
-              <button class="player-pitch-btn" id="btn-player-pitch-up" title="Subir 1 semitono">+1</button>
-            </div>
+            `}
             <button class="player-btn-close" id="btn-player-close" title="Cerrar reproductor">
               ${k.close}
             </button>
