@@ -1584,6 +1584,19 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--text-muted);
 }
 
+.contact-item-content a {
+    color: var(--mint-vibrant);
+    font-weight: 500;
+}
+
+.contact-item-content a:hover {
+    text-decoration: underline;
+}
+
+[data-theme="light"] .contact-item-content a {
+    color: var(--primary);
+}
+
 .contact-map-wrapper {
     height: 200px;
     border-radius: var(--radius-md);
